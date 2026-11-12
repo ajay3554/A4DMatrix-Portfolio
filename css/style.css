@@ -1,4 +1,4 @@
-﻿* { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
   --bg: #050505;
   --bg-soft: rgba(15, 16, 22, 0.8);
@@ -9,10 +9,15 @@
   --purple: #a77aff;
   --blue: #4c9aff;
   --shadow-soft: 0 30px 70px rgba(0, 0, 0, 0.22);
+  --motion-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-quick: 180ms;
+  --motion-standard: 360ms;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -162,7 +167,7 @@ main section[id] {
   -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
   z-index: 50;
-  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1), height 0.62s cubic-bezier(0.22, 1, 0.36, 1), padding 0.72s cubic-bezier(0.22, 1, 0.36, 1), background 0.62s ease, border-color 0.62s ease, box-shadow 0.62s ease, transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.48s var(--motion-smooth), height 0.42s var(--motion-smooth), padding 0.42s var(--motion-smooth), background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.42s var(--motion-smooth);
 }
 
 .navbar.scrolled {
@@ -184,7 +189,7 @@ main section[id] {
 }
 
 .navbar > * {
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transition: transform 0.42s var(--motion-smooth), opacity 0.3s ease;
   will-change: transform;
 }
 
@@ -219,7 +224,7 @@ main section[id] {
   align-items: center;
   gap: 32px;
   margin-left: 70px;
-  transition: gap 0.72s cubic-bezier(0.22, 1, 0.36, 1), margin-left 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: gap 0.42s var(--motion-smooth), margin-left 0.42s var(--motion-smooth), opacity 0.3s ease, transform 0.42s var(--motion-smooth);
   min-width: 0;
 }
 
@@ -525,6 +530,62 @@ main section[id] {
   margin-bottom: 24px;
 }
 
+.work-carousel {
+  position: relative;
+}
+
+.work-carousel-button {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: rgba(13, 13, 18, 0.58);
+  color: rgba(255, 255, 255, 0.76);
+  cursor: pointer;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1;
+  opacity: 0.82;
+  transform: translateY(-50%);
+  transition: opacity var(--motion-quick) ease, color var(--motion-quick) ease, background var(--motion-standard) var(--motion-soft), border-color var(--motion-standard) var(--motion-soft), transform var(--motion-standard) var(--motion-soft), box-shadow var(--motion-standard) var(--motion-soft);
+}
+
+.work-carousel-button span {
+  display: block;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.work-carousel-button-prev {
+  left: 8px;
+}
+
+.work-carousel-button-next {
+  right: 8px;
+}
+
+.work-carousel-button:hover,
+.work-carousel-button:focus-visible {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(24, 22, 32, 0.88);
+  color: #fff;
+  opacity: 1;
+  outline: none;
+}
+
+.work-carousel-button:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.work-carousel-button:focus-visible {
+  box-shadow: 0 0 0 2px rgba(167, 122, 255, 0.35);
+}
+
 .work-grid {
   --arc-curve: 72px;
   display: flex;
@@ -533,6 +594,8 @@ main section[id] {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   padding: 32px 0 64px;
+  /* The continuous carousel is driven one frame at a time in JavaScript.
+     Native smooth scrolling here would interpolate those frames twice. */
   scroll-behavior: auto;
   scroll-snap-type: none;
   scrollbar-width: none;
@@ -541,6 +604,10 @@ main section[id] {
 }
 
 .work-grid::-webkit-scrollbar { display: none; }
+
+.work-carousel .work-grid {
+  margin-inline: 52px;
+}
 
 .project-card,
 .team-card,
@@ -557,7 +624,7 @@ main section[id] {
   inset: 0;
   background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.09), transparent 32%);
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity var(--motion-standard) var(--motion-soft);
   pointer-events: none;
 }
 
@@ -584,7 +651,7 @@ main section[id] {
   border-radius: 20px;
   background: #0d0d12;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
-  transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+  transition: border-color var(--motion-standard) var(--motion-soft), background var(--motion-standard) var(--motion-soft), box-shadow var(--motion-standard) var(--motion-soft);
   will-change: transform, opacity;
 }
 
@@ -608,7 +675,7 @@ main section[id] {
   overflow: hidden;
   border-radius: 16px 16px 0 0;
   background: linear-gradient(135deg, #17101f, #0c0c0c 55%, #11182a);
-  transition: transform 0.4s ease;
+  transition: transform 420ms var(--motion-soft);
 }
 
 .project-image-hint {
@@ -659,7 +726,7 @@ main section[id] {
   pointer-events: none;
   transform: scale(1.01);
   transform-origin: center center;
-  transition: top 520ms cubic-bezier(0.16, 1, 0.3, 1), left 520ms cubic-bezier(0.16, 1, 0.3, 1), width 520ms cubic-bezier(0.16, 1, 0.3, 1), height 520ms cubic-bezier(0.16, 1, 0.3, 1), border-radius 520ms ease, transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: top 480ms var(--motion-soft), left 480ms var(--motion-soft), width 480ms var(--motion-soft), height 480ms var(--motion-soft), border-radius 480ms var(--motion-soft), transform 480ms var(--motion-soft);
 }
 
 .project-image-transition.is-expanding {
@@ -949,7 +1016,7 @@ main section[id] {
   object-fit: cover;
   opacity: 0.72;
   filter: saturate(0.8);
-  transition: transform 0.5s ease, opacity 0.35s ease;
+  transition: transform 520ms var(--motion-soft), opacity var(--motion-standard) ease;
 }
 
 .service-card:hover .service-image img {
@@ -996,7 +1063,7 @@ main section[id] {
   border: 1px solid var(--border);
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.025);
-  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: transform 420ms var(--motion-soft), border-color var(--motion-standard) var(--motion-soft), box-shadow var(--motion-standard) var(--motion-soft);
 }
 
 .service-card:hover {
@@ -1068,7 +1135,7 @@ main section[id] {
   --service-z: 0px;
   --service-scale: 0.86;
   --service-opacity: 0.04;
-  --service-blur: 2px;
+  --service-blur: 1px;
   --service-rotate: 0deg;
   position: absolute;
   top: 50%;
@@ -1083,8 +1150,8 @@ main section[id] {
   transform-origin: center center;
   opacity: var(--service-opacity);
   filter: blur(var(--service-blur));
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
-  will-change: transform, opacity, filter;
+  transition: border-color var(--motion-standard) var(--motion-soft), box-shadow var(--motion-standard) var(--motion-soft);
+  will-change: transform, opacity;
 }
 
 .services-section .service-card h3 {
@@ -1308,8 +1375,7 @@ main section.about-template {
   padding: clamp(16px, 2vw, 22px) 0 22px;
 }
 
-.about-photo-placeholder .team-carousel-caption,
-.about-photo-placeholder .team-carousel-controls {
+.about-photo-placeholder .team-carousel-caption {
   position: relative;
   left: auto;
   z-index: 30;
@@ -1317,7 +1383,7 @@ main section.about-template {
 }
 
 .about-photo-placeholder .team-carousel-caption {
-  margin-top: 14px;
+  margin-top: 4px;
 }
 
 .team-coverflow-title {
@@ -1359,6 +1425,44 @@ main section.about-template {
   touch-action: pan-y pinch-zoom;
 }
 
+.team-carousel-button {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(13, 13, 18, 0.48);
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0.78;
+  transition: opacity var(--motion-quick) ease, color var(--motion-quick) ease, background var(--motion-standard) var(--motion-soft), border-color var(--motion-standard) var(--motion-soft), transform var(--motion-standard) var(--motion-soft), box-shadow var(--motion-standard) var(--motion-soft);
+}
+
+.team-carousel-button:hover,
+.team-carousel-button:focus-visible {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(24, 22, 32, 0.76);
+  color: #fff;
+  opacity: 1;
+  outline: none;
+}
+
+.team-carousel-button:hover {
+  transform: scale(1.06);
+}
+
+.team-carousel-button:focus-visible {
+  box-shadow: 0 0 0 2px rgba(167, 122, 255, 0.35);
+}
+
 .team-coverflow-stack:focus,
 .team-coverflow-stack:focus-visible {
   outline: none;
@@ -1375,6 +1479,31 @@ main section.about-template {
   white-space: nowrap;
   text-align: center;
   pointer-events: none;
+}
+
+.team-coverflow > .team-carousel-controls {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  z-index: 31;
+  padding-inline: 18px;
+  margin-top: -12px;
+  transform: none;
+}
+
+.team-coverflow > .team-carousel-controls .team-carousel-button {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  pointer-events: auto;
+  transform: none;
 }
 
 .team-carousel-caption::before,
@@ -1411,7 +1540,7 @@ main section.about-template {
 }
 
 @media (min-width: 721px) {
-  .team-carousel-caption { margin-top: 20px; }
+  .team-carousel-caption { margin-top: 4px; }
   .team-carousel-controls { margin-top: 12px; }
 }
 
@@ -1473,11 +1602,10 @@ main section.about-template {
   transform-style: preserve-3d;
   transform: translate3d(-50%, -50%, -160px) scale(0.7);
   transition:
-    transform 550ms cubic-bezier(0.215, 0.61, 0.355, 1),
-    opacity 550ms cubic-bezier(0.215, 0.61, 0.355, 1),
-    filter 550ms cubic-bezier(0.215, 0.61, 0.355, 1),
-    box-shadow 550ms cubic-bezier(0.215, 0.61, 0.355, 1);
-  will-change: transform, opacity, filter;
+    transform 500ms var(--motion-soft),
+    opacity 440ms var(--motion-soft),
+    filter 380ms var(--motion-soft),
+    box-shadow 380ms var(--motion-soft);
   cursor: pointer;
 }
 
@@ -1723,7 +1851,7 @@ main section.about-template {
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  animation: reveal 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  animation: reveal 0.6s var(--motion-smooth) forwards;
 }
 
 .reveal-1 { animation-delay: 0.1s; }
@@ -1733,8 +1861,8 @@ main section.about-template {
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(16px);
+  transition: opacity 520ms var(--motion-soft), transform 560ms var(--motion-soft);
 }
 
 .reveal-on-scroll.visible {
@@ -2177,6 +2305,24 @@ main section.about-template {
     scroll-snap-type: none;
     scrollbar-width: none;
     touch-action: pan-y;
+  }
+
+  .work-carousel .work-grid {
+    margin-inline: 44px;
+  }
+
+  .work-carousel-button {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+
+  .work-carousel-button-prev {
+    left: 4px;
+  }
+
+  .work-carousel-button-next {
+    right: 4px;
   }
 
   .work-grid .project-card.reveal-on-scroll {

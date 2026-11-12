@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const body = document.body;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
@@ -12,6 +12,55 @@
 
   const setupSmoothScroll = () => {
     const anchors = document.querySelectorAll('a[href^="#"]');
+    let scrollFrame = null;
+
+    const stopPageScroll = () => {
+      if (scrollFrame === null) return;
+      window.cancelAnimationFrame(scrollFrame);
+      scrollFrame = null;
+    };
+
+    const easeOutQuint = (progress) => 1 - Math.pow(1 - progress, 5);
+
+    const scrollToSection = (top) => {
+      stopPageScroll();
+
+      if (prefersReducedMotion) {
+        window.scrollTo({ top, behavior: "auto" });
+        return;
+      }
+
+      const startTop = window.scrollY;
+      const distance = top - startTop;
+      const duration = Math.min(920, Math.max(460, Math.abs(distance) * 0.34));
+      const startedAt = performance.now();
+
+      const step = (time) => {
+        const progress = Math.min((time - startedAt) / duration, 1);
+        window.scrollTo({
+          top: startTop + distance * easeOutQuint(progress),
+          behavior: "auto"
+        });
+
+        if (progress < 1) {
+          scrollFrame = window.requestAnimationFrame(step);
+        } else {
+          scrollFrame = null;
+        }
+      };
+
+      scrollFrame = window.requestAnimationFrame(step);
+    };
+
+    ["wheel", "touchstart", "pointerdown"].forEach((eventName) => {
+      window.addEventListener(eventName, stopPageScroll, { passive: true });
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
+        stopPageScroll();
+      }
+    });
 
     anchors.forEach((anchor) => {
       anchor.addEventListener("click", (event) => {
@@ -23,13 +72,9 @@
 
         event.preventDefault();
 
-        const offset = 96;
+        const offset = Math.max(86, document.getElementById("navbar")?.offsetHeight || 0) + 26;
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
-
-        window.scrollTo({
-          top,
-          behavior: prefersReducedMotion ? "auto" : "smooth"
-        });
+        scrollToSection(top);
       });
     });
   };
@@ -76,7 +121,7 @@
       }, { threshold: 0.12 });
 
       revealItems.forEach((item, index) => {
-        item.style.transitionDelay = `${Math.min(index * 45, 280)}ms`;
+        item.style.transitionDelay = `${Math.min(index * 30, 180)}ms`;
         if (!item.classList.contains("reveal-on-scroll")) {
           item.classList.add("reveal-on-scroll");
         }
@@ -118,9 +163,19 @@
       });
     };
 
+    let updatePending = false;
+    const scheduleActiveLinkUpdate = () => {
+      if (updatePending) return;
+      updatePending = true;
+      window.requestAnimationFrame(() => {
+        updateActiveLink();
+        updatePending = false;
+      });
+    };
+
     updateActiveLink();
-    window.addEventListener("scroll", updateActiveLink, { passive: true });
-    window.addEventListener("resize", updateActiveLink);
+    window.addEventListener("scroll", scheduleActiveLinkUpdate, { passive: true });
+    window.addEventListener("resize", scheduleActiveLinkUpdate);
   };
 
   const setupCardGlow = () => {
@@ -211,6 +266,7 @@
   const setupWorkScroll = () => {
     const stage = document.querySelector(".work-grid");
     const originalCards = stage ? Array.from(stage.querySelectorAll(".project-card")) : [];
+    const scrollButtons = document.querySelectorAll("[data-work-scroll]");
 
     if (!stage || !originalCards.length) return;
 
@@ -346,6 +402,7 @@
     const autoSpeed = 0.032;
     const mobileAutoSpeed = 0.045;
     const mobileHoldDuration = 140;
+    const manualScrollHoldDuration = 950;
     const mobileQuery = window.matchMedia("(max-width: 768px)");
     let lastTime = performance.now();
     let isDragging = false;
@@ -361,6 +418,31 @@
       while (stage.scrollLeft < trackStart) stage.scrollLeft += trackStart;
     };
 
+    scrollButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const direction = Number(button.dataset.workScroll);
+        if (!Number.isFinite(direction) || direction === 0) return;
+
+        const centeredCard = cards.reduce((closest, card, index) => {
+          const center = card.offsetLeft + card.offsetWidth / 2;
+          const stageCenter = stage.scrollLeft + stage.clientWidth / 2;
+          if (!closest || Math.abs(center - stageCenter) < closest.distance) {
+            return { index, distance: Math.abs(center - stageCenter) };
+          }
+          return closest;
+        }, null);
+        const targetCard = cards[centeredCard.index + direction];
+        if (!targetCard) return;
+
+        heldCard = targetCard;
+        holdUntil = performance.now() + manualScrollHoldDuration;
+        stage.scrollTo({
+          left: targetCard.offsetLeft + targetCard.offsetWidth / 2 - stage.clientWidth / 2,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+      });
+    });
+
     const updateCards = () => {
       const stageCenter = stage.scrollLeft + stage.clientWidth / 2;
       const isMobile = mobileQuery.matches;
@@ -372,20 +454,23 @@
         const signedDistance = Math.max(-1, Math.min(1, (cardCenter - stageCenter) / focusRange));
         const distance = Math.abs(signedDistance);
         const surfaceDepth = Math.sqrt(Math.max(0, 1 - signedDistance * signedDistance));
-        const translateZ = surfaceDepth * 44;
+        const translateZ = surfaceDepth * 34;
 
-        card.style.setProperty("--arc-x", `${(signedDistance * 12).toFixed(2)}px`);
+        card.style.setProperty("--arc-x", `${(signedDistance * 9).toFixed(2)}px`);
         card.style.setProperty("--arc-y", "0px");
         card.style.setProperty("--arc-z", `${translateZ.toFixed(2)}px`);
-        card.style.setProperty("--arc-rotate", `${(signedDistance * -10).toFixed(2)}deg`);
-        const scale = 1 - 0.28 * Math.pow(distance, 1.35);
+        card.style.setProperty("--arc-rotate", `${(signedDistance * -8).toFixed(2)}deg`);
+        const scale = 1 - 0.22 * Math.pow(distance, 1.35);
 
         card.style.setProperty("--arc-scale", scale.toFixed(3));
         card.style.setProperty("--arc-opacity", (minOpacity + surfaceDepth * (1 - minOpacity)).toFixed(3));
       });
     };
 
+    let animationFrame = null;
+
     const animate = (time) => {
+      animationFrame = null;
       const elapsed = Math.min(time - lastTime, 50);
       lastTime = time;
 
@@ -394,10 +479,10 @@
         let centeredCard = null;
         let centeredDistance = Infinity;
 
-        cards.forEach((card) => {
-          const distance = Math.abs(card.offsetLeft + card.offsetWidth / 2 - stageCenter);
+        cardMetrics.forEach((metric, index) => {
+          const distance = Math.abs(metric.offsetLeft + metric.offsetWidth / 2 - stageCenter);
           if (distance < centeredDistance) {
-            centeredCard = card;
+            centeredCard = cards[index];
             centeredDistance = distance;
           }
         });
@@ -414,8 +499,30 @@
       normalizeScroll();
 
       updateCards();
-      window.requestAnimationFrame(animate);
+      if (!document.hidden && !prefersReducedMotion) {
+        animationFrame = window.requestAnimationFrame(animate);
+      }
     };
+
+    const startAnimation = () => {
+      if (animationFrame !== null || document.hidden || prefersReducedMotion) return;
+      lastTime = performance.now();
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    const stopAnimation = () => {
+      if (animationFrame === null) return;
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    };
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopAnimation();
+      } else {
+        startAnimation();
+      }
+    });
 
     stage.addEventListener("scroll", () => {
       normalizeScroll();
@@ -426,7 +533,7 @@
       if (!event.deltaX) return;
 
       event.preventDefault();
-      holdUntil = 0;
+      holdUntil = performance.now() + 420;
       heldCard = null;
       stage.scrollLeft += event.deltaX;
       normalizeScroll();
@@ -436,7 +543,7 @@
     stage.addEventListener("pointerdown", (event) => {
       if (!mobileQuery.matches || !isTouchDevice || event.pointerType === "mouse") return;
       isDragging = true;
-      holdUntil = 0;
+      holdUntil = performance.now() + 420;
       heldCard = null;
       dragIntent = null;
       pointerStartX = event.clientX;
@@ -485,6 +592,7 @@
       isDragging = false;
       dragIntent = null;
       lastTime = performance.now();
+      holdUntil = lastTime + 520;
       normalizeScroll();
       updateCards();
     };
@@ -496,8 +604,11 @@
     stage.scrollLeft = trackStart;
     updateCards();
     restoreWorkPosition();
-    window.addEventListener("resize", cacheCardMetrics);
-    window.requestAnimationFrame(animate);
+    window.addEventListener("resize", () => {
+      cacheCardMetrics();
+      updateCards();
+    });
+    startAnimation();
   };
 
   const setupServicesScroll = () => {
@@ -522,7 +633,7 @@
       arcAngle = (parseFloat(computedStage.getPropertyValue("--service-angle")) || 55) * Math.PI / 180;
     };
 
-    const render = () => {
+    const getActivePosition = () => {
       const scrollDistance = Math.max(sectionHeight - viewportHeight, 1);
       const progress = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / scrollDistance));
       const holdPortion = window.innerWidth <= 720 ? 0.25 : window.innerWidth <= 950 ? 0.29 : 0.34;
@@ -530,16 +641,18 @@
       const timelinePosition = progress * timelineLength;
       const sceneIndex = Math.min(Math.floor(timelinePosition), cards.length - 1);
       const sceneProgress = timelinePosition - sceneIndex;
-      const activePosition = sceneProgress <= holdPortion
+      return sceneProgress <= holdPortion
         ? sceneIndex
         : sceneIndex + Math.min((sceneProgress - holdPortion) / (1 - holdPortion), 1);
+    };
 
+    const renderCards = (activePosition) => {
       cards.forEach((card, index) => {
         const distance = index - activePosition;
         const absoluteDistance = Math.min(Math.abs(distance), 1.8);
         const scale = Math.max(0.86, 1 - absoluteDistance * 0.07);
         const opacity = Math.max(0.04, 1 - absoluteDistance * 0.78);
-        const blur = Math.max(0, (absoluteDistance - 0.08) * 1.25);
+        const blur = Math.max(0, (absoluteDistance - 0.08) * 0.65);
         const angle = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, distance * arcAngle));
         const x = (1 - Math.cos(angle)) * stage.clientWidth * radiusX;
         const outerOffset = Math.max(0, Math.abs(distance) - 1) * 120 * Math.sign(distance);
@@ -559,24 +672,56 @@
       });
     };
 
-    let renderPending = false;
+    let targetPosition = 0;
+    let renderedPosition = 0;
+    let renderFrame = null;
+    let previousRenderTime = 0;
+
+    const render = (time) => {
+      const elapsed = Math.min(Math.max(time - previousRenderTime, 0), 64);
+      previousRenderTime = time;
+      const smoothing = prefersReducedMotion ? 1 : 1 - Math.exp(-elapsed / 72);
+      renderedPosition += (targetPosition - renderedPosition) * smoothing;
+      renderCards(renderedPosition);
+
+      if (Math.abs(targetPosition - renderedPosition) > 0.001) {
+        renderFrame = window.requestAnimationFrame(render);
+      } else {
+        renderedPosition = targetPosition;
+        renderCards(renderedPosition);
+        renderFrame = null;
+      }
+    };
+
+    const requestRender = () => {
+      targetPosition = getActivePosition();
+      if (renderFrame !== null) return;
+      previousRenderTime = performance.now();
+      renderFrame = window.requestAnimationFrame(render);
+    };
+
+    let scrollUpdatePending = false;
 
     window.addEventListener("scroll", () => {
-      if (renderPending) return;
+      if (scrollUpdatePending) return;
 
-      renderPending = true;
+      scrollUpdatePending = true;
 
       window.requestAnimationFrame(() => {
-        render();
-        renderPending = false;
+        requestRender();
+        scrollUpdatePending = false;
       });
     }, { passive: true });
     window.addEventListener("resize", () => {
       refreshMeasurements();
-      render();
+      targetPosition = getActivePosition();
+      renderedPosition = targetPosition;
+      renderCards(renderedPosition);
     });
     refreshMeasurements();
-    render();
+    targetPosition = getActivePosition();
+    renderedPosition = targetPosition;
+    renderCards(renderedPosition);
   };
 
   const validateField = (field) => {

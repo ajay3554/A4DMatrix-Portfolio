@@ -64,7 +64,11 @@
           <p class="section-intro">Here are some of the digital products and experiences we've worked on across web, mobile, data, and UI/UX.</p>
         </div>
 
-        <div class="work-grid">
+        <div class="work-carousel">
+          <button class="work-carousel-button work-carousel-button-prev" type="button" aria-label="Scroll to previous projects" aria-controls="workProjects" data-work-scroll="-1">
+            <span aria-hidden="true">←</span>
+          </button>
+          <div class="work-grid" id="workProjects">
           <article class="project-card project-card-feature reveal-on-scroll">
             <a class="project-image image-one" href="https://raktanova.vercel.app/index.html" aria-label="View the Rakthanova live project"><img class="project-image-asset" src="assets/images/work/project 1.png" alt="Rakthanova project logo"><span class="project-image-hint">Click the image to see the live project ↗</span></a>
             <div class="project-info">
@@ -123,6 +127,10 @@ Used DAX, data modeling, and interactive filters for business insights.</p>
             </div>
           </article>
 
+          </div>
+          <button class="work-carousel-button work-carousel-button-next" type="button" aria-label="Scroll to next projects" aria-controls="workProjects" data-work-scroll="1">
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
     </section>

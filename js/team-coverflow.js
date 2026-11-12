@@ -1,7 +1,7 @@
 (function () {
   const DEFAULTS = {
-    autoplayDelay: 2500,
-    idleDelay: 5000,
+    autoplayDelay: 2800,
+    idleDelay: 1100,
     wheelDelay: 300,
     swipeThreshold: 60
   };
@@ -27,13 +27,25 @@
 
     const title = createElement("h2", "team-coverflow-title", "OUR TEAM");
     const stack = createElement("div", "team-coverflow-stack");
+    const previousButton = createElement("button", "team-carousel-button team-carousel-button-prev");
+    const nextButton = createElement("button", "team-carousel-button team-carousel-button-next");
     const caption = createElement("div", "team-carousel-caption");
+    const controls = createElement("div", "team-carousel-controls");
     const name = createElement("strong", "team-member-name");
     const role = createElement("span", "team-member-role");
 
+    stack.id = "teamMembersCarousel";
     stack.tabIndex = 0;
     stack.setAttribute("role", "region");
     stack.setAttribute("aria-label", "Team member carousel. Use the left and right arrow keys to change members.");
+    previousButton.type = "button";
+    previousButton.setAttribute("aria-label", "Show previous team member");
+    previousButton.setAttribute("aria-controls", stack.id);
+    previousButton.textContent = "←";
+    nextButton.type = "button";
+    nextButton.setAttribute("aria-label", "Show next team member");
+    nextButton.setAttribute("aria-controls", stack.id);
+    nextButton.textContent = "→";
     caption.setAttribute("aria-live", "polite");
 
     const cards = members.map((member, index) => {
@@ -53,10 +65,11 @@
       return card;
     });
 
+    controls.append(previousButton, nextButton);
     caption.append(name, role);
-    root.append(title, stack, caption);
+    root.append(title, stack, controls, caption);
 
-    return { stack, cards, caption, name, role };
+    return { stack, cards, caption, name, role, previousButton, nextButton };
   };
 
   const createCoverflow = (root, options) => {
@@ -96,20 +109,18 @@
       elements.name.textContent = members[currentIndex].name;
       elements.role.textContent = members[currentIndex].role;
       const nameHalfWidth = elements.name.getBoundingClientRect().width / 2;
-      const lineOuterOffset = 150;
-      const nameGap = 12;
-      const lineWidth = Math.max(20, lineOuterOffset - nameHalfWidth - nameGap);
+      const lineWidth = Math.max(20, 150 - nameHalfWidth - 12);
       elements.caption.style.setProperty("--team-line-width", `${lineWidth}px`);
     };
 
-    const goTo = (index, manual = false) => {
+    const goTo = (index, manual = false, manualPauseDuration = settings.idleDelay) => {
       currentIndex = wrapIndex(index, members.length);
       render();
-      if (manual) pauseForManualInput();
+      if (manual) pauseForManualInput(manualPauseDuration);
     };
 
-    const goBy = (direction, manual = false) => {
-      goTo(currentIndex + direction, manual);
+    const goBy = (direction, manual = false, manualPauseDuration) => {
+      goTo(currentIndex + direction, manual, manualPauseDuration);
     };
 
     const stopAutoplay = () => {
@@ -120,18 +131,29 @@
     const startAutoplay = () => {
       stopAutoplay();
       isPaused = false;
-      if (prefersReducedMotion) return;
+      if (prefersReducedMotion || document.hidden) return;
       autoplayTimer = window.setInterval(() => {
         if (!isPaused) goBy(1);
       }, settings.autoplayDelay);
     };
 
-    function pauseForManualInput() {
+    function pauseForManualInput(duration = settings.idleDelay) {
       isPaused = true;
       stopAutoplay();
       if (idleTimer) window.clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(startAutoplay, settings.idleDelay);
+      idleTimer = window.setTimeout(startAutoplay, duration);
     }
+
+    elements.previousButton.addEventListener("click", () => goBy(-1, true));
+    elements.nextButton.addEventListener("click", () => goBy(1, true));
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopAutoplay();
+      } else if (!isPaused) {
+        startAutoplay();
+      }
+    };
 
     const onPointerDown = (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -183,6 +205,7 @@
     elements.stack.addEventListener("pointercancel", onPointerUp, { passive: true });
     elements.stack.addEventListener("lostpointercapture", onPointerUp, { passive: true });
     window.addEventListener("resize", render);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     elements.stack.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
 
@@ -219,6 +242,7 @@
       destroy: () => {
         stopAutoplay();
         if (idleTimer) window.clearTimeout(idleTimer);
+        document.removeEventListener("visibilitychange", handleVisibilityChange);
       }
     };
   };
