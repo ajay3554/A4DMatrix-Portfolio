@@ -6,9 +6,37 @@
   <meta name="description" content="A4DM independent digital studio portfolio.">
   <title>A4DMatrix</title>
   <link rel="icon" type="image/png" href="assets/images/logo/logo 1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cinematic-intro.css">
+  <script>
+    try {
+      if (sessionStorage.getItem("a4dm-cinematic-intro-complete") !== "true"
+        && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("cinematic-intro-pending");
+      }
+    } catch (error) {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("cinematic-intro-pending");
+      }
+    }
+  </script>
 </head>
 <body>
+  <section class="cinematic-intro" id="cinematicIntro" role="dialog" aria-modal="true" aria-label="A4DMatrix brand introduction" aria-hidden="true">
+    <div class="cinematic-intro__atmosphere" aria-hidden="true"></div>
+    <div class="cinematic-intro__light" aria-hidden="true"></div>
+    <div class="cinematic-intro__sweep" aria-hidden="true"></div>
+    <div class="cinematic-intro__composition">
+      <img class="cinematic-intro__logo" src="assets/images/logo/logo 2 - Copy.png" alt="A4DMatrix logo">
+      <h1 class="cinematic-intro__name">A4DMatrix</h1>
+      <p class="cinematic-intro__tagline">THINK <span>·</span> DESIGN <span>·</span> BUILD <span>·</span> EVOLVE</p>
+    </div>
+    <button class="cinematic-intro__skip" id="skipCinematicIntro" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+  </section>
+
   <div class="background" aria-hidden="true">
     <div class="glow glow-purple"></div>
     <div class="glow glow-blue"></div>
@@ -24,151 +52,304 @@
       <a href="#contact">Contact</a>
     </nav>
 
-    <a class="talk-button" href="start-project.html">Let's Talk <span>↗</span></a>
-
-    <button class="menu-button" id="menuButton" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span>
+    <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
     </button>
   </header>
 
   <main>
-    <section class="hero section" id="home">
-      <div class="hero-content">
-        <div class="badge reveal">
-          <span class="status-dot"></span>
-          Small Team, Big Ideas
+    <!-- OUR APPROACH SECTION -->
+    <section class="approach-section" id="home" aria-labelledby="approach-title">
+      <div class="approach-container">
+        <h2 class="approach-title" id="approach-title">
+          <span class="approach-title-main">We Turn Ideas</span>
+          <span class="approach-title-gradient">Into Digital Products</span>
+        </h2>
+
+        <p class="approach-description">
+          From concept to launch, we blend design, technology and strategy<br class="approach-desktop-break">
+          to build meaningful digital experiences.
+        </p>
+
+        <div class="approach-steps" aria-label="Our process">
+          <article class="approach-card">
+            <div class="approach-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6M10 22h4M8 14c-1.2-1-2-2.5-2-4a6 6 0 1 1 12 0c0 1.5-.8 3-2 4l-1 2H9l-1-2Z"/>
+              </svg>
+            </div>
+            <h3>Think</h3>
+            <p>Understand the idea</p>
+          </article>
+
+          <span class="approach-connector" aria-hidden="true"></span>
+
+          <article class="approach-card">
+            <div class="approach-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 2 9 5-9 5-9-5 9-5Z"/>
+                <path d="m3 7 9 5 9-5M3 7v10l9 5 9-5V7M12 12v10"/>
+              </svg>
+            </div>
+            <h3>Shape</h3>
+            <p>Plan the solution</p>
+          </article>
+
+          <span class="approach-connector" aria-hidden="true"></span>
+
+          <article class="approach-card">
+            <div class="approach-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 5 4 4M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/>
+                <path d="M13 7 17 11M4 4h4M6 2v4M19 15h3M20.5 13.5v3"/>
+              </svg>
+            </div>
+            <h3>Design</h3>
+            <p>Create the experience</p>
+          </article>
+
+          <span class="approach-connector" aria-hidden="true"></span>
+
+          <article class="approach-card">
+            <div class="approach-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+              </svg>
+            </div>
+            <h3>Build</h3>
+            <p>Develop with precision</p>
+          </article>
+
+          <span class="approach-connector" aria-hidden="true"></span>
+
+          <article class="approach-card">
+            <div class="approach-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/>
+                <path d="m7 14 4-4 4 3 6-7"/>
+                <path d="M16 6h5v5"/>
+              </svg>
+            </div>
+            <h3>Evolve</h3>
+            <p>Improve and grow</p>
+          </article>
         </div>
 
-        <h1 class="hero-title reveal reveal-1">
-          <span class="line-one">We turn ideas</span>
-          <span class="line-two">into digital products<span class="period">.</span></span>
-        </h1>
+        <div class="approach-stats" aria-label="A4DMatrix at a glance">
+          <div class="approach-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg>
+            <span><strong>05</strong><small>Projects Featured</small></span>
+          </div>
+          <div class="approach-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1H3ZM17 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v2h-3"/></svg>
+            <span><strong>05</strong><small>Team Members</small></span>
+          </div>
+          <div class="approach-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+            <span><strong>06</strong><small>Services Offered</small></span>
+          </div>
+          <div class="approach-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M8 13h3M8 16h6"/></svg>
+            <span><strong>06</strong><small>Tools &amp; Platforms</small></span>
+          </div>
+        </div>
 
-        <p class="hero-description reveal reveal-2">
-         Ideas deserve more than just a website. We turn thoughtful design and technology into experiences that bring ideas to life.</p>
-
-        <div class="services-line reveal reveal-3">
-          <span>THINK</span><b>•</b><span>SHAPE</span><b>•</b><span>DESIGN</span><b>•</b><span>BUILD</span><b>•</b><span>EVOLVE</span>
+        <div class="approach-tech-stack" aria-labelledby="approach-tech-title">
+          <h3 id="approach-tech-title">Technologies We <em>Work With</em></h3>
+          <div class="approach-tech-list">
+            <div class="approach-tech-tile"><img src="assets/images/technologies/python.svg" alt=""><span>Python</span></div>
+            <div class="approach-tech-tile"><img src="assets/images/technologies/power-bi.svg" alt=""><span>Power BI</span></div>
+            <div class="approach-tech-tile"><img src="assets/images/technologies/excel.svg" alt=""><span>Excel</span></div>
+            <div class="approach-tech-tile"><img src="assets/images/technologies/sql-server.svg" alt=""><span>SQL</span></div>
+            <div class="approach-tech-tile"><img src="assets/images/technologies/react.svg" alt=""><span>React</span></div>
+            <div class="approach-tech-tile"><img src="assets/images/technologies/nextjs.svg" alt=""><span>Next.js</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section work-section" id="work">
-      <div class="container">
-        <div class="section-heading reveal-on-scroll">
+    <!-- ALL PROJECTS: ONE CARD PER PROJECT -->
+    <section class="section featured-work-section all-work-section" id="work" aria-labelledby="featured-work-title">
+      <div class="all-work-container">
+        <div class="all-work-heading">
           <div>
-            <p class="eyebrow">OUR WORK</p>
-            <h2>Built with purpose.</h2>
-            <p>Check out some of our recent projects.</p>
+            <p class="featured-work-eyebrow"><span></span> OUR WORK</p>
+            <h2 id="featured-work-title">Projects we've <em>created.</em></h2>
           </div>
-          <p class="section-intro">Here are some of the digital products and experiences we've worked on across web, mobile, data, and UI/UX.</p>
+          <p class="all-work-intro">A selection of digital experiences, platforms and analytics solutions built to solve real problems.</p>
         </div>
 
-        <div class="work-carousel">
-          <button class="work-carousel-button work-carousel-button-prev" type="button" aria-label="Scroll to previous projects" aria-controls="workProjects" data-work-scroll="-1">
-            <span aria-hidden="true">←</span>
-          </button>
-          <div class="work-grid" id="workProjects">
-          <article class="project-card project-card-feature reveal-on-scroll">
-            <a class="project-image image-one" href="https://raktanova.vercel.app/index.html" aria-label="View the Rakthanova live project"><img class="project-image-asset" src="assets/images/work/project 1.png" alt="Rakthanova project logo"><span class="project-image-hint">Click the image to see the live project ↗</span></a>
-            <div class="project-info">
-              <div>
-                <p class="project-type"></p>
-                <h3>Rakthanova</h3>
-                <p class="project-description">RaktaNova connects blood donors with hospitals to simplify blood requests, donor matching, and emergency coordination.</p>
-              </div>
+        <div class="all-projects-viewport">
+          <div class="all-projects-grid">
+          <article class="all-project-card">
+            <div class="all-project-meta"><span class="all-project-index">01</span><span>DATA &amp; ANALYTICS</span></div>
+            <div class="all-project-image">
+              <img src="assets/images/work/project 5.png" alt="Zepto sales analytics dashboard preview" loading="lazy">
             </div>
+            <span class="all-project-type">POWER BI</span>
+            <h3>Zepto Sales Dashboard</h3>
+            <p>Interactive sales and business performance dashboard with insights across products, orders and revenue.</p>
           </article>
 
-          <article class="project-card reveal-on-scroll">
-            <a class="project-image image-two" href="https://devi-s-snacks.vercel.app/" aria-label="View the Digital QR Menu live project"><img class="project-image-asset" src="assets/images/work/project 2.png" alt="Devi Snacks & Home Food project logo"><span class="project-image-hint">Click the image to see the live project ↗</span></a>
-            <div class="project-info">
-              <div>
-                <p class="project-type">Devi Snacks & Home Food</p>
-                <h3>Digital QR Menu</h3>
-                <p class="project-description">A digital menu platform showcasing food and snacks with an easy-to-use admin panel for menu management.</p>
-              </div>
+          <article class="all-project-card">
+            <div class="all-project-meta"><span class="all-project-index">02</span><span>AI &amp; HEALTHCARE</span></div>
+            <div class="all-project-image">
+              <img src="assets/images/work/project 1.png" alt="RaktaNova LifeLink AI emergency donor platform preview" loading="lazy">
             </div>
+            <span class="all-project-type">WEB APPLICATION</span>
+            <h3>RaktaNova – LifeLink AI</h3>
+            <p>An emergency blood donor platform designed to connect hospitals with eligible nearby donors.</p>
           </article>
 
-          <article class="project-card reveal-on-scroll">
-            <a class="project-image image-three" href="#projectThreeDemo" aria-label="View the Smart Restaurant POS live project"><img class="project-image-asset" src="assets/images/work/project 3.png" alt="Project Three logo"><span class="project-image-hint">Click the image to see the live project ↗</span></a>
-            <div class="project-info">
-              <div>
-                <p class="project-type">Malabar Mess House</p>
-                <h3>Smart Restaurant POS</h3>
-                <p class="project-description">Smart Restaurant POS for easy menu, billing, and sales management.
-Scalable, with powerful analytics and insights.</p>
-              </div>
+          <article class="all-project-card">
+            <div class="all-project-meta"><span class="all-project-index">03</span><span>BUSINESS SOFTWARE</span></div>
+            <div class="all-project-image">
+              <img src="assets/images/work/project 3.png" alt="Malabar Mess House restaurant POS preview" loading="lazy">
             </div>
+            <span class="all-project-type">POS</span>
+            <h3>Malabar Mess House POS</h3>
+            <p>A restaurant point-of-sale concept for menu, billing and sales management.</p>
           </article>
 
-          <article class="project-card reveal-on-scroll project-no-zoom">
-           <a class="project-image image-two" href="https://github.com/ajay3554/Ecommerce-Sales-Analytics" aria-label="View the Digital QR Menu live project"><img class="project-image-asset" src="assets/images/work/Project 4.jpeg" alt=""><span class="project-image-hint">Click the image to see the GITHUB REPOSITORY ↗</span></a>
-            <div class="project-info">
-              <div>
-                <p class="project-type"></p>
-                <h3>Ecommerce Sales Analytics</h3>
-                <p class="project-description">Power BI dashboard analyzing e-commerce sales and business performance.
-Built with DAX, Power Query, and Excel/CSV data.</p>
-              </div>
+          <article class="all-project-card">
+            <div class="all-project-meta"><span class="all-project-index">04</span><span>BRAND DESIGN</span></div>
+            <div class="all-project-image">
+              <img src="assets/images/work/project 2.png" alt="Devi Snacks digital menu card artwork" loading="lazy">
             </div>
+            <span class="all-project-type">DIGITAL MENU</span>
+            <h3>Devi Snacks Digital Menu</h3>
+            <p>A branded digital menu card featuring Devi Snacks' food and snack offerings.</p>
           </article>
 
-          <article class="project-card reveal-on-scroll project-no-zoom">
-            <a class="project-image image-five" href="https://github.com/ajay3554/Zepto-Sales-Business-Analytics-Dashboard" aria-label="View Project 5 on GitHub"><img class="project-image-asset" src="assets/images/work/project 5.png" alt="Project 5 cover"><span class="project-image-hint">Click the image to see the GITHUB REPOSITORY ↗</span></a>
-            <div class="project-info">
-              <div>
-                <p class="project-type">Zepto</p>
-                <h3>Sales and business analytics dashboard</h3>
-                <p class="project-description">Built a Power BI dashboard analyzing Zepto sales, product, category, and city-wise trends.  
-Used DAX, data modeling, and interactive filters for business insights.</p>
-              </div>
+          <article class="all-project-card">
+            <div class="all-project-meta"><span class="all-project-index">05</span><span>DATA &amp; ANALYTICS</span></div>
+            <div class="all-project-image">
+              <img src="assets/images/work/Project 4.jpeg" alt="Sales Performance Dashboard showing sales, profit and performance analysis" loading="lazy">
             </div>
+            <span class="all-project-type">POWER BI</span>
+            <h3>Sales Performance Dashboard</h3>
+            <p>A Power BI dashboard presenting sales, profit and performance metrics across categories, regions and months.</p>
           </article>
-
           </div>
-          <button class="work-carousel-button work-carousel-button-next" type="button" aria-label="Scroll to next projects" aria-controls="workProjects" data-work-scroll="1">
-            <span aria-hidden="true">→</span>
-          </button>
         </div>
       </div>
     </section>
 
-    <section class="section services-section" id="services">
-      <div class="container">
-        <div class="section-heading reveal-on-scroll">
+    <!-- SERVICES -->
+    <section class="section services-section services-editorial" id="services" aria-labelledby="services-title">
+      <div class="services-editorial-container">
+        <div class="services-editorial-heading">
           <div>
-            <p class="eyebrow">WHAT WE OFFER</p>
-            <h2>From idea to product.</h2>
+            <p class="services-eyebrow"><span></span> WHAT WE DO</p>
+            <h2 id="services-title">Services we <em>offer.</em></h2>
           </div>
-          <p class="section-intro">We combine design, development, and data to create digital experiences that solve real problems.</p>
+          <p class="services-editorial-intro">From data to digital products, we build practical solutions that help businesses grow and operate smarter.</p>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card reveal-on-scroll"><div class="service-image"><img src="assets/images/services/Web Development.png" alt="Code on a monitor representing web development"></div><h3>Web Development</h3><p>Fast, responsive and modern websites and web applications.</p></article>
-          <article class="service-card reveal-on-scroll"><div class="service-image"><img src="assets/images/services/Mobile Development.png" alt="Mobile phone in hand representing mobile development"></div><h3>Android App Dev</h3><p>Clean mobile experiences built for practical everyday use.</p></article>
-          <article class="service-card reveal-on-scroll"><div class="service-image"><img src="assets/images/services/Data Analytics.png" alt="Analytics charts on a screen representing data analytics"></div><h3>Data Analytics</h3><p>Dashboards, analysis and data solutions that turn information into decisions.</p></article>
-          <article class="service-card reveal-on-scroll"><div class="service-image"><img src="assets/images/services/UI-UX Design.png" alt="Interface sketches representing UI and UX design"></div><h3>UI/UX Design</h3><p>Thoughtful interfaces and user experiences designed to be clear, intuitive, and engaging.</p></article>
-          <article class="service-card reveal-on-scroll"><div class="service-image"><img src="assets/images/services/AI Solution.png" alt="Abstract artificial intelligence visualization"></div><h3>AI Solutions</h3><p>Useful intelligent features that automate workflows and solve real problems.</p></article>
+        <div class="services-editorial-grid">
+          <a class="service-panel" href="start-project.html?service=ai-data-automation">
+            <span class="service-panel-number">01</span>
+            <span class="service-panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-8M22 20V3M2 20h21"/></svg>
+            </span>
+            <span class="service-panel-content"><strong>Data &amp; Analytics</strong><small>Turn raw data into meaningful insights with interactive dashboards and business analysis.</small><span class="service-tags"><span>Power BI</span><span>Excel</span><span>SQL</span></span></span>
+            <span class="service-panel-arrow" aria-label="Discuss a data and analytics project">↗</span>
+          </a>
+
+          <a class="service-panel" href="start-project.html?service=web-development">
+            <span class="service-panel-number">02</span>
+            <span class="service-panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 9l-2 2 2 2M14 9l2 2-2 2"/></svg>
+            </span>
+            <span class="service-panel-content"><strong>Web Application</strong><small>Build modern, responsive and scalable web applications for real-world needs.</small><span class="service-tags"><span>React</span><span>Next.js</span><span>FastAPI</span></span></span>
+            <span class="service-panel-arrow" aria-label="Discuss a web application project">↗</span>
+          </a>
+
+          <a class="service-panel" href="start-project.html?service=app-software-development">
+            <span class="service-panel-number">03</span>
+            <span class="service-panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8M2 3v4a2 2 0 0 0 4 0V3M4 11v10M14 3v18M14 3c3 2 4 5 4 8h-4"/><path d="M21 5v8"/></svg>
+            </span>
+            <span class="service-panel-content"><strong>Business Software</strong><small>Custom software solutions like POS, billing and business management systems.</small><span class="service-tags"><span>POS</span><span>Billing</span><span>Management</span></span></span>
+            <span class="service-panel-arrow" aria-label="Discuss a business software project">↗</span>
+          </a>
+
+          <a class="service-panel" href="start-project.html?service=app-software-development">
+            <span class="service-panel-number">04</span>
+            <span class="service-panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l4 4v12H4V4h4Z"/><path d="M8 4v5h8V4M8 13h8M8 17h5"/><circle cx="18" cy="6" r="3"/></svg>
+            </span>
+            <span class="service-panel-content"><strong>Digital Menu</strong><small>Modern and easy-to-use digital menu solutions for restaurants and food businesses.</small><span class="service-tags"><span>QR Menu</span><span>Admin Panel</span><span>Responsive</span></span></span>
+            <span class="service-panel-arrow" aria-label="Discuss a digital menu project">↗</span>
+          </a>
+
+          <a class="service-panel" href="start-project.html?service=ai-data-automation">
+            <span class="service-panel-number">05</span>
+            <span class="service-panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/></svg>
+            </span>
+            <span class="service-panel-content"><strong>AI Solutions</strong><small>Smart, real-world AI tools to automate tasks and solve domain-specific problems.</small><span class="service-tags"><span>Automation</span><span>Prediction</span><span>NLP</span></span></span>
+            <span class="service-panel-arrow" aria-label="Discuss an AI project">↗</span>
+          </a>
+
+          <a class="service-panel" href="start-project.html?service=ui-ux-design">
+            <span class="service-panel-number">06</span>
+            <span class="service-panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></svg>
+            </span>
+            <span class="service-panel-content"><strong>Brand &amp; UI/UX</strong><small>Create modern, user-friendly and brand-focused digital experiences for web and mobile.</small><span class="service-tags"><span>UI/UX</span><span>Branding</span><span>Design</span></span></span>
+            <span class="service-panel-arrow" aria-label="Discuss a design project">↗</span>
+          </a>
         </div>
+
       </div>
     </section>
 
     <section class="section about-section about-template" id="about">
-      <span class="about-team-anchor" id="team" aria-hidden="true"></span>
-      <div class="container about-team-layout">
-        <div class="about-photo-placeholder team-coverflow reveal-on-scroll" data-team-coverflow aria-label="Our team carousel"></div>
-        <div class="about-placeholder-copy reveal-on-scroll">
-          <p class="eyebrow">ABOUT / TEAM</p>
-          <p class="about-supporting-statement">Small Team, Big Dream</p>
-          <h2><span>Your vision. Our</span><span> craft. Built together.</span></h2>
-          <p class="about-copy-intro">Your ideas shape where we begin. We listen, design, and build together—refining every detail to create something uniquely yours.</p>
-          <ul class="about-points">
-            <li>Collaborative from first idea to final detail.</li>
-            <li>Practical, thoughtful, and built for real people.</li>
-            <li>Always learning and improving the work.</li>
-          </ul>
+      <div class="about-team-container">
+        <header class="about-team-heading">
+          <p class="about-team-eyebrow"><span></span> OUR TEAM</p>
+          <h2 id="about-team-title">Meet Our <em>Team</em></h2>
+          <p>A passionate team of designers, developers and creative thinkers, working together to bring your ideas to life.</p>
+        </header>
+
+        <div class="about-team-grid" aria-labelledby="about-team-title">
+          <article class="about-member-card">
+            <img class="about-member-photo" src="assets/images/team/deena.jpeg" alt="Deena S" loading="lazy">
+            <h3>Deena S</h3>
+            <p class="about-member-role">Team Member</p>
+            <p class="about-member-bio">Working together to bring useful digital ideas to life.</p>
+            <span class="about-member-rule" aria-hidden="true"></span>
+          </article>
+          <article class="about-member-card">
+            <img class="about-member-photo" src="assets/images/team/arshanth.jpeg" alt="Arshanth R" loading="lazy">
+            <h3>Arshanth R</h3>
+            <p class="about-member-role">Team Member</p>
+            <p class="about-member-bio">Working together to bring useful digital ideas to life.</p>
+            <span class="about-member-rule" aria-hidden="true"></span>
+          </article>
+          <article class="about-member-card">
+            <img class="about-member-photo" src="assets/images/team/ajayraj.jpeg" alt="Ajayraj B" loading="lazy">
+            <h3>Ajayraj B</h3>
+            <p class="about-member-role">Team Member</p>
+            <p class="about-member-bio">Working together to bring useful digital ideas to life.</p>
+            <span class="about-member-rule" aria-hidden="true"></span>
+          </article>
+          <article class="about-member-card">
+            <img class="about-member-photo" src="assets/images/team/anandhu.jpeg" alt="Anandhu K" loading="lazy">
+            <h3>Anandhu K</h3>
+            <p class="about-member-role">Team Member</p>
+            <p class="about-member-bio">Working together to bring useful digital ideas to life.</p>
+            <span class="about-member-rule" aria-hidden="true"></span>
+          </article>
+          <article class="about-member-card">
+            <img class="about-member-photo" src="assets/images/team/aravindhan.png" alt="Aravindhan M" loading="lazy">
+            <h3>Aravindhan M</h3>
+            <p class="about-member-role">Team Member</p>
+            <p class="about-member-bio">Working together to bring useful digital ideas to life.</p>
+            <span class="about-member-rule" aria-hidden="true"></span>
+          </article>
         </div>
       </div>
     </section>
@@ -216,38 +397,23 @@ Used DAX, data modeling, and interactive filters for business insights.</p>
     </div>
   </footer>
 
-  <script src="js/team-coverflow.js"></script>
+  <script src="js/cinematic-intro.js"></script>
+  <script src="js/script.js"></script>
   <script>
-    TeamCoverflow.mount("[data-team-coverflow]", {
-      members: [
-        {
-          name: "AJAYRAJ B",
-          role: "",
-          image: "assets/images/team/ajayraj.jpeg"
-        },
-        {
-          name: "ANANDU K",
-          role: "",
-          image: "assets/images/team/anandhu.jpeg"
-        },
-        {
-          name: "ARAVINDHAN M",
-          role: "",
-          image: "assets/images/team/aravindhan.png"
-        },
-        {
-          name: "ARSHANTH R",
-          role: "",
-          image: "assets/images/team/arshanth.jpeg"
-        },
-        {
-          name: "DEENA S",
-          role: "",
-          image: "assets/images/team/deena.jpeg"
-        }
-      ]
+    document.querySelectorAll('.device-pos .device-screen-link').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const modal = document.getElementById('projectThreeDemo');
+        const video = document.getElementById('projectThreeDemoVideo');
+        if (!modal || !video) return;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('project-demo-open');
+        video.muted = true;
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      });
     });
   </script>
-  <script src="js/script.js"></script>
 </body>
 </html>

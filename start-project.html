@@ -25,43 +25,47 @@
     <div class="project-form-wrap">
 
       <div class="project-form-intro reveal">
-        <img class="project-brand-logo" src="assets/images/logo/brand logo.png" alt="A4DMatrix">
         <div class="project-form-intro-copy">
-         <p>Small Team, Big Dream</p>
-          <h1><span>Your vision. Our</span><span>craft. Built together.</span></h1>
-          <p>Your ideas shape where we begin. We listen, design, and build together—refining every detail to create something uniquely yours.</p>
-          <ul>
-            <li>Collaborative from first idea to final detail.</li>
-            <li>Practical, thoughtful, and built for real people.</li>
-            <li>Always learning and improving the work.</li>
-          </ul>
+          <p class="contact-page-eyebrow"><span></span> GET IN TOUCH</p>
+          <h1>Let's Build<br>Something <em>Together.</em></h1>
+          <p>Have a project in mind? We’d love to hear about it. Get in touch and let’s turn your idea into a real digital solution.</p>
+          <div class="project-social-links" aria-label="Connect with A4DMatrix">
+            <a href="https://www.linkedin.com/in/a4d-matrix-5b3bbb433/" target="_blank" rel="noopener noreferrer" aria-label="A4DMatrix on LinkedIn">
+              <img src="assets/images/general/linkedin.svg" alt="">
+            </a>
+            <a href="https://www.instagram.com/a4dmatrix.offiical?igsi=eG1odnFrOHExMnQz" target="_blank" rel="noopener noreferrer" aria-label="A4DMatrix on Instagram">
+              <img src="assets/images/general/instagram.svg" alt="">
+            </a>
+          </div>
         </div>
       </div>
 
       <form class="project-form reveal reveal-2" id="projectForm" novalidate>
-
-        <div class="composer-row composer-static-row">
-          <span class="composer-label">To:</span>
-          <span class="composer-value">A4DMatrix</span>
+        <div class="project-form-heading">
+          <span class="project-form-heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <h2>Send Us a Message</h2>
         </div>
 
         <div class="composer-pair-row">
           <label class="composer-row">
-            <span class="composer-label">From:</span>
+            <span class="composer-label">Your Name <b>*</b></span>
             <input
               type="text"
               name="name"
-              placeholder="Name"
+              placeholder="Enter your name"
               autocomplete="name"
               required
             >
           </label>
 
           <label class="composer-row">
+            <span class="composer-label">Your Email <b>*</b></span>
             <input
               type="email"
               name="email"
-              placeholder="Email"
+              placeholder="Enter your email"
               aria-label="Email"
               autocomplete="email"
               required
@@ -70,26 +74,27 @@
         </div>
 
         <label class="composer-row">
-          <span class="composer-label">Phone / WhatsApp:</span>
+          <span class="composer-label">Your Phone <small>(optional)</small></span>
           <input
             type="tel"
             name="phone"
-            placeholder="Optional"
+            placeholder="Enter your phone number"
             autocomplete="tel"
+              inputmode="tel"
           >
         </label>
 
         <label class="composer-row">
-          <span class="composer-label">Subject:</span>
+          <span class="composer-label">Subject</span>
           <input
             type="text"
             name="subject"
-            placeholder="Let's build something"
+            placeholder="Project / Service / Collaboration"
           >
         </label>
 
         <label class="composer-message-row">
-          <span class="composer-label">Message:</span>
+          <span class="composer-label">Your Message <b>*</b></span>
           <textarea
             name="message"
             rows="8"
@@ -102,7 +107,7 @@
           class="primary-button submit-button"
           type="submit"
         >
-          Send enquiry <span>↗</span>
+          Send Message <span>↗</span>
         </button>
 
         <p class="form-note" id="formNote" aria-live="polite"></p>

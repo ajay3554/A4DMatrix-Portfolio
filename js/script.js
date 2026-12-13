@@ -4,12 +4,6 @@
   const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
   let resetWorkDemoTransition = () => {};
 
-  const updateNavbarState = () => {
-    const navbar = document.getElementById("navbar");
-    if (!navbar) return;
-    navbar.classList.toggle("scrolled", window.scrollY > 18);
-  };
-
   const setupSmoothScroll = () => {
     const anchors = document.querySelectorAll('a[href^="#"]');
     let scrollFrame = null;
@@ -88,6 +82,7 @@
     const closeMenu = () => {
       navLinks.classList.remove("open");
       menuButton.classList.remove("open");
+      menuButton.setAttribute("aria-label", "Open navigation");
       menuButton.setAttribute("aria-expanded", "false");
       body.classList.remove("menu-open");
     };
@@ -95,6 +90,7 @@
     menuButton.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       menuButton.classList.toggle("open", isOpen);
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
       menuButton.setAttribute("aria-expanded", String(isOpen));
       body.classList.toggle("menu-open", isOpen);
     });
@@ -379,8 +375,7 @@
         transitionImage.classList.add("is-expanding");
       });
     });
-
-    const prependCards = originalCards.map((card) => card.cloneNode(true));
+        const prependCards = originalCards.map((card) => card.cloneNode(true));
     const appendCards = originalCards.map((card) => card.cloneNode(true));
     prependCards.reverse().forEach((card) => stage.prepend(card));
     appendCards.forEach((card) => stage.append(card));
@@ -528,6 +523,7 @@
       normalizeScroll();
       updateCards();
     }, { passive: true });
+
     stage.addEventListener("wheel", (event) => {
       if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       if (!event.deltaX) return;
@@ -604,10 +600,12 @@
     stage.scrollLeft = trackStart;
     updateCards();
     restoreWorkPosition();
+
     window.addEventListener("resize", () => {
       cacheCardMetrics();
       updateCards();
     });
+
     startAnimation();
   };
 
@@ -712,19 +710,20 @@
         scrollUpdatePending = false;
       });
     }, { passive: true });
+
     window.addEventListener("resize", () => {
       refreshMeasurements();
       targetPosition = getActivePosition();
       renderedPosition = targetPosition;
       renderCards(renderedPosition);
     });
+
     refreshMeasurements();
     targetPosition = getActivePosition();
     renderedPosition = targetPosition;
     renderCards(renderedPosition);
   };
-
-  const validateField = (field) => {
+    const validateField = (field) => {
     const value = field.value.trim();
     let message = "";
 
@@ -758,120 +757,121 @@
   };
 
   const setupProjectForm = () => {
-  const form = document.getElementById("projectForm");
-  const formNote = document.getElementById("formNote");
+    const form = document.getElementById("projectForm");
+    const formNote = document.getElementById("formNote");
 
-  if (!form || !formNote) return;
+    if (!form || !formNote) return;
 
-  const fields = Array.from(form.querySelectorAll("input, select, textarea"));
+    const fields = Array.from(form.querySelectorAll("input, select, textarea"));
 
-  fields.forEach((field) => {
-    const errorElement = document.createElement("span");
-    errorElement.className = "field-error";
-    errorElement.hidden = true;
-    errorElement.setAttribute("role", "alert");
-    field.insertAdjacentElement("afterend", errorElement);
-    field.setAttribute("aria-describedby", "project-form-error-" + field.name);
-    errorElement.id = "project-form-error-" + field.name;
+    fields.forEach((field) => {
+      const errorElement = document.createElement("span");
+      errorElement.className = "field-error";
+      errorElement.hidden = true;
+      errorElement.setAttribute("role", "alert");
+      field.insertAdjacentElement("afterend", errorElement);
+      field.setAttribute("aria-describedby", "project-form-error-" + field.name);
+      errorElement.id = "project-form-error-" + field.name;
 
-    field.addEventListener("blur", () => validateField(field));
-    field.addEventListener("input", () => validateField(field));
+      field.addEventListener("blur", () => validateField(field));
+      field.addEventListener("input", () => validateField(field));
 
-    if (field.tagName === "INPUT") {
-      field.addEventListener("keydown", (event) => {
-        if (event.key !== "Enter") return;
+      if (field.tagName === "INPUT") {
+        field.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter") return;
 
-        const nextFieldName = {
-          name: "email",
-          email: "phone",
-          phone: "subject",
-          subject: "message"
-        }[field.name];
-        const nextField = nextFieldName && form.elements.namedItem(nextFieldName);
+          const nextFieldName = {
+            name: "email",
+            email: "phone",
+            phone: "subject",
+            subject: "message"
+          }[field.name];
 
-        if (!nextField) return;
+          const nextField = nextFieldName && form.elements.namedItem(nextFieldName);
 
-        event.preventDefault();
-        nextField.focus();
-        const supportsSelection = nextField.tagName === "TEXTAREA"
-          || ["password", "search", "tel", "text", "url"].includes(nextField.type);
-        if (supportsSelection) {
-          nextField.setSelectionRange(nextField.value.length, nextField.value.length);
+          if (!nextField) return;
+
+          event.preventDefault();
+          nextField.focus();
+
+          const supportsSelection = nextField.tagName === "TEXTAREA"
+            || ["password", "search", "tel", "text", "url"].includes(nextField.type);
+
+          if (supportsSelection) {
+            nextField.setSelectionRange(nextField.value.length, nextField.value.length);
+          }
+        });
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      formNote.classList.remove("is-fading");
+
+      let valid = true;
+
+      fields.forEach((field) => {
+        field.value = field.value.trim();
+        if (!validateField(field)) {
+          valid = false;
         }
       });
-    }
-  });
 
-  form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  formNote.classList.remove("is-fading");
+      if (!valid) {
+        formNote.textContent = "Please fix the highlighted fields and try again.";
+        formNote.style.color = "rgba(255, 146, 146, 0.9)";
+        return;
+      }
 
-  let valid = true;
+      const submitButton = form.querySelector(".submit-button");
 
-  fields.forEach((field) => {
-    field.value = field.value.trim();
-    if (!validateField(field)) {
-      valid = false;
-    }
-  });
+      // Show sending state
+      submitButton.disabled = true;
+      submitButton.innerHTML = 'Sending... <span>↗</span>';
 
-  if (!valid) {
-    formNote.textContent = "Please fix the highlighted fields and try again.";
-    formNote.style.color = "rgba(255, 146, 146, 0.9)";
-    return;
-  }
+      formNote.textContent = "";
 
-  const submitButton = form.querySelector(".submit-button");
+      try {
+        await emailjs.sendForm(
+          "service_dp3mhh7",
+          "template_lvsl8pn",
+          form
+        );
 
-  // Show sending state
-  submitButton.disabled = true;
-  submitButton.innerHTML = 'Sending... <span>↗</span>';
+        // Success
+        formNote.textContent =
+          "Thank you. Your enquiry has been sent successfully. We will get back to you shortly.";
 
-  formNote.textContent = "";
+        formNote.style.color = "rgba(164, 233, 194, 0.9)";
 
-  try {
-    await emailjs.sendForm(
-      "service_dp3mhh7",
-      "template_lvsl8pn",
-      form
-    );
+        window.setTimeout(() => {
+          formNote.classList.add("is-fading");
+          window.setTimeout(() => {
+            formNote.textContent = "";
+            formNote.classList.remove("is-fading");
+          }, 350);
+        }, 2500);
 
-    // Success
-    formNote.textContent =
-      "Thank you. Your enquiry has been sent successfully. We will get back to you shortly.";
+        form.reset();
 
-    formNote.style.color = "rgba(164, 233, 194, 0.9)";
+      } catch (error) {
+        console.error("EmailJS Error:", error);
 
-    window.setTimeout(() => {
-      formNote.classList.add("is-fading");
-      window.setTimeout(() => {
-        formNote.textContent = "";
-        formNote.classList.remove("is-fading");
-      }, 350);
-    }, 2500);
+        formNote.textContent =
+          "Sorry, we couldn't send your enquiry. Please try again.";
 
-    form.reset();
+        formNote.style.color = "rgba(255, 146, 146, 0.9)";
 
-  } catch (error) {
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Send Message <span>↗</span>';
+      }
+    });
+  };
 
-    console.error("EmailJS Error:", error);
-
-    formNote.textContent =
-      "Sorry, we couldn't send your enquiry. Please try again.";
-
-    formNote.style.color = "rgba(255, 146, 146, 0.9)";
-
-  } finally {
-
-    submitButton.disabled = false;
-    submitButton.innerHTML = 'Send enquiry <span>↗</span>';
-
-  }
-});
-};
-
-  updateNavbarState();
-  window.addEventListener("scroll", updateNavbarState, { passive: true });
+  // ========================================
+  // INITIALIZE ALL FEATURES
+  // ========================================
 
   setupSmoothScroll();
   setupMobileMenu();
@@ -881,4 +881,5 @@
   setupWorkScroll();
   setupServicesScroll();
   setupProjectForm();
+
 })();
