@@ -5628,3 +5628,13 @@ main section.about-template {
     width: calc(100vw - 34px) !important;
   }
 }
+/* Faster section navigation */
+html {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
