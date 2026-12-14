@@ -5692,3 +5692,81 @@ html {
     border-radius: 0 !important;
   }
 }
+
+/* ==========================================
+   A4DMATRIX - APPROACH CARD BLUE HIGHLIGHT
+========================================== */
+
+.approach-card:hover,
+.approach-card:focus,
+.approach-card:focus-visible,
+.approach-card:active,
+.approach-card.active,
+.approach-card.selected {
+  border-color: #2878f7 !important;
+
+  box-shadow:
+    0 0 0 1px rgba(40, 120, 247, 0.18),
+    0 12px 28px rgba(40, 120, 247, 0.12) !important;
+
+  outline: none !important;
+}
+
+/* Blue icon */
+.approach-card:hover .approach-icon,
+.approach-card:focus .approach-icon,
+.approach-card.active .approach-icon {
+  color: #2878f7 !important;
+}
+
+/* Remove purple tap highlight on mobile */
+.approach-card {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   A4DMATRIX - LIGHT MINIMAL FOOTER
+========================================== */
+
+.footer {
+  background: #fffaf8 !important;
+  border-top: 1px solid #e3e9f5 !important;
+  box-shadow: none !important;
+}
+
+.footer-inner {
+  color: #111b35 !important;
+  background: transparent !important;
+}
+
+.footer-inner .footer-brand,
+.footer-inner > span {
+  color: #111b35 !important;
+}
+
+.footer-inner p {
+  color: #64708a !important;
+}
+
+.footer-inner a {
+  color: #2878f7 !important;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.footer-inner a:hover {
+  color: #155bd1 !important;
+}
+
+/* Subtle divider */
+.footer-inner {
+  border-color: #e3e9f5 !important;
+}
+
+/* Keep mobile layout */
+@media (max-width: 620px) {
+  .footer-inner {
+    align-items: center !important;
+    text-align: center;
+  }
+}
