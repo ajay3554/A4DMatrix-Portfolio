@@ -5638,3 +5638,57 @@ html {
     scroll-behavior: smooth;
   }
 }
+
+/* ==========================================
+   A4DMATRIX - FULL WIDTH NAVBAR
+   Edge-to-edge navigation design
+========================================== */
+
+.navbar,
+.navbar.scrolled {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+
+  width: 100% !important;
+  max-width: none !important;
+
+  margin: 0 !important;
+  transform: none !important;
+
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+
+  box-sizing: border-box !important;
+
+  background: rgba(255, 255, 255, 0.97) !important;
+
+  box-shadow: 0 8px 28px rgba(20, 25, 50, 0.06) !important;
+
+  z-index: 1000 !important;
+}
+
+/* Desktop navbar spacing */
+@media (min-width: 821px) {
+  .navbar,
+  .navbar.scrolled {
+    height: 82px !important;
+    padding-left: clamp(24px, 5vw, 80px) !important;
+    padding-right: clamp(24px, 5vw, 80px) !important;
+  }
+}
+
+/* Mobile navbar */
+@media (max-width: 820px) {
+  .navbar,
+  .navbar.scrolled {
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    border-radius: 0 !important;
+  }
+}
